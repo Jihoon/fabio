@@ -1,0 +1,124 @@
+comm_code,item_code,item,protein_per_100g,notes
+c001,2807,Rice and products,6,"Rice Paddy, Rice Milled grouped"
+c002,2511,Wheat and products,12.2,Wheat (average from several entries)
+c003,2513,Barley and products,11,Barley (grain)
+c004,2514,Maize and products,9.5,Maize (grain)
+c005,2515,Rye and products,11,Rye
+c006,2516,Oats,13,Oats (grain)
+c007,2517,Millet and products,9.7,Millet
+c008,2518,Sorghum and products,10.1,Sorghum
+c009,2520,"Cereals, Other",8,Cereals NES
+c010,2531,Potatoes and products,1.6,Potatoes
+c011,2532,Cassava and products,0.9,Cassava
+c012,2533,Sweet potatoes,0.7,Sweet potatoes
+c013,2534,"Roots, Other",1.6,"Roots/tubers NES, averaged"
+c014,2535,Yams,1.3,Yams
+c015,2536,Sugar cane,0.2,Sugar cane
+c016,2537,Sugar beet,1.3,Sugar beet
+c017,2546,Beans,22.1,"Beans, dry"
+c018,2547,Peas,22.5,"Peas, dry"
+c019,2549,"Pulses, Other and products",22,Pulses NES
+c020,2551,Nuts and products,7,Nuts NES (mean for unspecific nuts)
+c021,2555,Soyabeans,38,Soybeans
+c022,2552,Groundnuts,18.7,Groundnuts in shell
+c023,2557,Sunflower seed,12.3,Sunflower seed
+c024,2558,Rape and Mustardseed,19.6,Rapeseed
+c025,328,Seed cotton,17.3,Cottonseed
+c026,2560,Coconuts - Incl Copra,1.7,Coconuts (whole)
+c027,2561,Sesame seed,17.7,Sesame seed
+c028,254,"Oil, palm fruit",0.3,Palm fruit (oil palm fruit)
+c029,2563,Olives (including preserved),1.3,Olives
+c030,2570,"Oilcrops, Other",14.7,Oilseeds NES
+c031,2601,Tomatoes and products,0.8,Tomatoes
+c032,2602,Onions,1.7,"Onions, shallots green"
+c033,2605,"Vegetables, Other",1.4,Vegetables NES fresh
+c034,2611,"Oranges, Mandarines",0.7,Oranges
+c035,2612,"Lemons, Limes and products",0.6,Lemons and limes
+c036,2613,Grapefruit and products,0.3,Grapefruit and pomelo
+c037,2614,"Citrus, Other",0.5,Citrus fruit NES
+c038,2615,Bananas,0.7,Bananas
+c039,2616,Plantains,0.8,Plantains
+c040,2617,Apples and products,0.1,Apples
+c041,2618,Pineapples and products,0.2,Pineapples
+c042,2619,Dates,1.5,Dates
+c043,2620,Grapes and products (excl wine),0.5,Grapes
+c044,2625,"Fruits, Other",0.5,Fruit NES fresh (estimate)
+c045,2630,Coffee and products,6.7,Coffee green
+c046,2633,Cocoa Beans and products,4,Cocoa beans
+c047,2635,Tea (including mate),10,Tea
+c048,677,Hops,4.25,https://www.healthbenefitstimes.com/hops/
+c049,2640,Pepper,10.7,Pepper white/black/long
+c050,2641,Pimento,12,Pimento
+c051,2642,Cloves,6,Cloves
+c052,2645,"Spices, Other",11.3,Spices NES
+c053,2662,Jute,0,Not edible
+c054,2663,Jute-Like Fibres,0,Not edible
+c055,2664,"Soft-Fibres, Other",0,Not edible
+c056,2665,Sisal,0,Not edible
+c057,2666,Abaca,0,Not edible
+c058,2667,"Hard Fibres, Other",0,Not edible
+c059,2671,Tobacco,0,Not edible
+c060,2672,Rubber,0,Not edible
+c061,2000,Fodder crops,0,Fodder—protein value not specified for human food
+c062,2001,Grazing,0,Fodder—protein value not specified for human food
+c063,2559,Cottonseed,17.3,Cottonseed
+c064,2562,Palm kernels,7.3,Palm kernels
+c065,2541,Sugar non-centrifugal,1,"Sugar, noncentrifugal"
+c066,2542,Sugar (Raw Equivalent),0,"Sugar, centrifugal raw"
+c067,2543,"Sweeteners, Other",0.03,Berners-Lee_etal (2018)
+c068,2571,Soyabean Oil,0,Soyabean oil (all oils 0.0)
+c069,2572,Groundnut Oil,0,Groundnut oil (all oils 0.0)
+c070,2573,Sunflowerseed Oil,0,Sunflowerseed oil (all oils 0.0)
+c071,2574,Rape and Mustard Oil,0,Rapeseed oil (all oils 0.0)
+c072,2575,Cottonseed Oil,0,Cottonseed oil (all oils 0.0)
+c073,2576,Palmkernel Oil,0,Palmkernel oil (all oils 0.0)
+c074,2577,Palm Oil,0,Palm oil (all oils 0.0)
+c075,2578,Coconut Oil,0,Coconut oil (all oils 0.0)
+c076,2579,Sesameseed Oil,0,Sesame seed oil (all oils 0.0)
+c077,2580,Olive Oil,0,Olive oil (all oils 0.0)
+c078,2581,Ricebran Oil,0,Rice bran oil (all oils 0.0)
+c079,2582,Maize Germ Oil,0,Maize germ oil (all oils 0.0)
+c080,2586,"Oilcrops Oil, Other",0,Vegetable oils NES - all oils 0.0
+c081,2590,Soyabean Cake,46,Cake of soya beans
+c082,2591,Groundnut Cake,41.7,Cake of groundnuts
+c083,2592,Sunflowerseed Cake,21.04,Berners-Lee_etal (2018)
+c084,2593,Rape and Mustard Cake,33.62,Berners-Lee_etal (2018)
+c085,2594,Cottonseed Cake,29.6,Berners-Lee_etal (2018)
+c086,2595,Palmkernel Cake,12.49,Berners-Lee_etal (2018)
+c087,2596,Copra Cake,10.27,Berners-Lee_etal (2018)
+c088,2597,Sesameseed Cake,40.7,Cake of sesame seed
+c089,2598,"Oilseed Cakes, Other",25.15,"Not found; ambiguous, possible range 20-40"
+c090,2655,Wine,0,Wine
+c091,2656,Beer,0.5,Beer barley
+c092,2657,"Beverages, Fermented",1.9,Wheat fermented beverage (e.g. traditional beer)
+c093,2658,"Beverages, Alcoholic",0,Beverages distilled alcohol
+c094,2659,"Alcohol, Non-Food",0,Not edible
+c095,2661,Cotton lint,0,Not edible
+c096,866,Cattle,1000000,Live animal; protein content N/A
+c097,946,Buffaloes,1000000,Live animal; protein content N/A
+c098,976,Sheep,1000000,Live animal; protein content N/A
+c099,1016,Goats,1000000,Live animal; protein content N/A
+c100,1034,Pigs,1000000,Live animal; protein content N/A
+c101,2029,Poultry Birds,1000000,Live animal; protein content N/A
+c102,1096,Horses,1000000,Live animal; protein content N/A
+c103,1107,Asses,1000000,Live animal; protein content N/A
+c104,1110,Mules,1000000,Live animal; protein content N/A
+c105,1126,Camels,1000000,Live animal; protein content N/A
+c106,1157,"Camelids, other",1000000,Live animal; protein content N/A
+c107,1140,Rabbits and hares,1000000,Live animal; protein content N/A
+c108,1150,"Rodents, other",1000000,Live animal; protein content N/A
+c109,2848,Milk - Excluding Butter,3.3,"Cow milk, whole fresh"
+c110,2740,"Butter, Ghee",0.9,Butter of cow milk
+c111,2744,Eggs,10.7,Hen eggs
+c112,2746,Wool (Clean Eq.),0,Not edible
+c113,2731,Bovine Meat,18.5,"Beef, boneless"
+c114,2732,Mutton & Goat Meat,13.5,Mutton and lamb
+c115,2733,Pigmeat,11,Pigmeat (pork/average)
+c116,2734,Poultry Meat,17.1,Poultry meat (avg)
+c117,2735,"Meat, Other",16.4,Meat NES
+c118,2736,"Offals, Edible",18.4,Offals of cattle/buffalo/sheep
+c119,2737,"Fats, Animals, Raw",2,Fat of cattle/sheep
+c120,2748,Hides and skins,0,Not edible
+c121,2745,Honey,0.4,Honey
+c122,2747,Silk,0,Not edible
+c123,2960,"Fish, Seafood",10.3,Marine fish NES fresh
