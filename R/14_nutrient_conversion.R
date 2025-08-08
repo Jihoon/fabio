@@ -206,21 +206,27 @@ for(year in years){
   
   skip_to_next <- FALSE
   
-  tryCatch({
-    
-    adjust <- ifelse(year %in% years_singular, TRUE, FALSE)
-    
-    L <- prep_solve(year = year, Z = Z[[as.character(year)]],
-                    X = X[, as.character(year)], adj_diag = adjust) #, adj_X = adjust)
-    
-    L[L<0] <- 0
-    
-    saveRDS(L, paste0(output_dir,"/calories/", year, "_L.rds"))
-    
-  }, error=function(e){skip_to_next <<- TRUE})
+  tryCatch(
+    {
+      adjust <- ifelse(year %in% years_singular, TRUE, FALSE)
+      
+      L <- prep_solve(year = year, Z = Z[[as.character(year)]],
+                      X = X[, as.character(year)], adj_diag = adjust) #, adj_X = adjust)
+      
+      L[L<0] <- 0
+      
+      saveRDS(L, file.path(output_dir, nutri, paste0(year, "_L.rds")))
+      # saveRDS(L, paste0(output_dir,"/", nutri, "/", year, "_L.rds"))
+    }, 
+    error=function(e){
+      skip_to_next <<- TRUE
+      message("Here's the original error message:")
+      message(conditionMessage(e))
+    }
+  )
   
   if(!skip_to_next){
-    cat(paste0("Sucessfully inverted matrix for ",year,".\n"))
+    cat(paste0("Sucessfully inverted matrix for ", year,".\n"))
   } else { next }
 }
 
@@ -230,7 +236,7 @@ for(year in years){
 
 #year <- 2019
 for(year in years){
-
+  
   print(year)
   
   # remove losses from Y
@@ -254,7 +260,7 @@ saveRDS(Y, file.path(output_dir,"calories/losses/Y.rds"))
 years_singular_losses <- years
 #year <- 2019
 for(year in years){
-
+  
   skip_to_next <- FALSE
   
   tryCatch({
@@ -273,6 +279,6 @@ for(year in years){
   if(!skip_to_next){
     cat(paste0("Sucessfully inverted matrix for ",year,".\n"))
   } else { next }
-
+  
 }
 
