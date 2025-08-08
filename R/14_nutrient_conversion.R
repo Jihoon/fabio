@@ -85,23 +85,56 @@ Z_e <- mcmapply(function(x, y) {
   x %*% y
 }, x = use_e, y = trans_e, mc.cores = 1)
 
+# Store Z
+saveRDS(Z_e, file.path(output_dir, paste0(nutri, "/Z.rds")))
+
 
 # Rebalance row sums in Z and Y -----------------------------------------
+Z_e <- readRDS(file.path(output_dir, paste0(nutri, "/Z.rds")))
 
 regions <- fread("inst/regions_full.csv")[current==TRUE]
 items <- fread("inst/items_full.csv")
+# Number of commodities
 nrcom <- nrow(items)
-Y_e <- readRDS(file.path(output_dir,"calories/Y.rds"))
+# Number of regions
+n_reg <- nrow(regions)
+# Number of final demand categories
+n_fd <- ncol(Y_e[[1]])/n_reg
+
 
 # Rebalance row sums for each year
 for(i in seq_along(Z_e)){
   
+  # Check whether the row sums of Z_e and Y_e are non-negative
   X <- rowSums(Z_e[[i]]) + rowSums(Y_e[[i]])
   
   for(j in which(X < 0)){
+    
+    # Debug print
+    X_z = sum(Z_e[[i]][j,])
+    print(paste("Z_e row sums", X_z))
+    
+    X_y = sum(Y_e[[i]][j,])
+    print(paste("Y_e row sums", X_y))
+    
     reg <- j %/% nrcom + 1
-    Y_e[[i]][j, paste0(regions[reg, code], "_balancing")] <-
-      Y_e[[i]][j, paste0(regions[reg, code], "_balancing")] - X[j]
+    com <- j %% nrcom
+    
+    # Further debug print
+    print(c(i, j)) # coordinate
+    print(paste("Before rebalance:", Y_e[[i]][j, n_fd*(reg-1)+1]))
+    print(paste(regions[reg, name], items[com, item], X[j]))
+    
+    # for j-th row of Y_e[[i]], 
+    # rebalance it by subtracting the negative sum (X[j]) from reg-th "balancing" column. 
+    Y_e[[i]][j, n_fd*(reg-1)+1] <-
+      Y_e[[i]][j, n_fd*(reg-1)+1] - X[j]
+    
+    # Deprecate: old column naming?
+    # Y_e[[i]][j, paste0(regions[reg, code], "_balancing")] <-
+    #   Y_e[[i]][j, paste0(regions[reg, code], "_balancing")] - X[j]
+    
+    print(paste("After rebalance:", Y_e[[i]][j, n_fd*(reg-1)+1]))
   }
   
 }
@@ -116,9 +149,8 @@ X_e <- mapply(function(x, y) {
 
 
 # Store X, Y, Z variables
-saveRDS(Z_e, file.path(output_dir,"calories/Z.rds"))
-saveRDS(Y_e, file.path(output_dir,"calories/Y.rds"))
-saveRDS(X_e, file.path(output_dir,"calories/X.rds"))
+saveRDS(Y_e, file.path(output_dir, paste0(nutri, "/Y.rds")))
+saveRDS(X_e, file.path(output_dir, paste0(nutri, "/X.rds")))
 
 
 
@@ -145,10 +177,12 @@ prep_solve <- function(year, Z, X,
   if(adj_diag) {diag(A)[diag(A) >= 1] <- 1 - 1e-10}
   
   L <- .sparseDiagonal(nrow(A)) - A
+  print(paste("Determinant of L = ", det(L)))
   
   lu(L) # Computes LU decomposition and stores it in L
   
   #tryCatch({
+  # L_inv <- solve(L, tol = 0, sparse = TRUE)
   L_inv <- solve(L, tol = .Machine[["double.eps"]], sparse = TRUE)
   #}, error=function(e){cat("ERROR in ", year, "\n")})
   
@@ -162,9 +196,9 @@ prep_solve <- function(year, Z, X,
 years_singular <- years #c(1987, 1990, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2006, 2007, 2011)
 # years_singular_losses <- c(1990, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2006, 2007, 2010, 2011, 2019)
 
-Z <- readRDS(file.path(output_dir,"calories/Z.rds"))
-Y <- readRDS(file.path(output_dir,"calories/Y.rds"))
-X <- readRDS(file.path(output_dir,"calories/X.rds"))
+Z <- readRDS(file.path(output_dir, paste0(nutri, "/Z.rds")))
+Y <- readRDS(file.path(output_dir, paste0(nutri, "/Y.rds")))
+X <- readRDS(file.path(output_dir, paste0(nutri, "/X.rds")))
 
 
 #year <- 2020
