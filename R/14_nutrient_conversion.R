@@ -35,6 +35,40 @@ saveRDS(use_e, file.path(output_dir,"calories/use.rds"))
 saveRDS(Y_e, file.path(output_dir,"calories/Y.rds"))
 
 
+#### Protein accounting ----
+coeff_p <- fread("inst/nutrient_coefficients_protein.csv")
+io_labels$protein <- coeff_p$protein_per_100g[match(io_labels$item_code, coeff_p$item_code)] * 10 # convert to per kg
+
+# convert into calories
+sup_e <- mclapply(sup, function(x) {
+  out <- t(t(x) * io_labels$protein)
+  return(out)
+}, mc.cores = 1)
+
+use_e <- mclapply(use, function(x) {
+  out <- x * io_labels$protein
+  return(out)
+}, mc.cores = 1)
+
+Y_e <- mclapply(Y, function(x) {
+  out <- x * io_labels$protein
+  return(out)
+}, mc.cores = 1)
+
+# Store converted variables
+saveRDS(sup_e, file.path(output_dir,"protein/sup.rds"))
+saveRDS(use_e, file.path(output_dir,"protein/use.rds"))
+saveRDS(Y_e, file.path(output_dir,"protein/Y.rds"))
+
+
+####  Construct MRIO Table ####
+# Specify which account to use
+nutri = "protein" # "calories" # 
+
+# Store converted variables
+sup_e = readRDS(file.path(output_dir, paste0(nutri, "/sup.rds")))
+use_e = readRDS(file.path(output_dir, paste0(nutri, "/use.rds")))
+Y_e = readRDS(file.path(output_dir, paste0(nutri, "/Y.rds")))
 
 # MRIO Table ---
 
