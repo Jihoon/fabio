@@ -9,6 +9,8 @@ sup <- readRDS(file.path(output_dir,"mr_sup_mass.rds"))
 use <- readRDS(file.path(output_dir,"mr_use.rds"))
 Y <- readRDS(file.path(output_dir,"Y.rds"))
 io_labels <- fread(file.path(output_dir,"io_labels.csv"))
+
+#### Calorie accounting ----
 coeff <- fread("inst/nutrient_coefficients.csv")
 io_labels$calorific <- coeff$kcal_per_kg[match(io_labels$item_code, coeff$item_code)]
 
@@ -16,18 +18,17 @@ io_labels$calorific <- coeff$kcal_per_kg[match(io_labels$item_code, coeff$item_c
 sup_e <- mclapply(sup, function(x) {
   out <- t(t(x) * io_labels$calorific)
   return(out)
-}, mc.cores = 10)
+}, mc.cores = 1)
 
 use_e <- mclapply(use, function(x) {
   out <- x * io_labels$calorific
   return(out)
-}, mc.cores = 10)
+}, mc.cores = 1)
 
 Y_e <- mclapply(Y, function(x) {
   out <- x * io_labels$calorific
   return(out)
-}, mc.cores = 10)
-
+}, mc.cores = 1)
 
 # Store converted variables
 saveRDS(sup_e, file.path(output_dir,"calories/sup.rds"))
@@ -70,20 +71,19 @@ sup_e = readRDS(file.path(output_dir, paste0(nutri, "/sup.rds")))
 use_e = readRDS(file.path(output_dir, paste0(nutri, "/use.rds")))
 Y_e = readRDS(file.path(output_dir, paste0(nutri, "/Y.rds")))
 
-# MRIO Table ---
 
 trans_e <- mclapply(sup_e, function(x) {
   #out <- as.matrix(x / rowSums(x))
   out <- x
-  out@x <- out@x / rowSums(out)[(out@i+1)]
+  out@x <- out@x / rowSums(out)[(out@i+1)] # industry tech. assumption
   out[!is.finite(out)] <- 0 # See Issue #75
   #return(as(out, "Matrix"))
   return(out)
-}, mc.cores = 10)
+}, mc.cores = 1)
 
 Z_e <- mcmapply(function(x, y) {
   x %*% y
-}, x = use_e, y = trans_e, mc.cores = 10)
+}, x = use_e, y = trans_e, mc.cores = 1)
 
 
 # Rebalance row sums in Z and Y -----------------------------------------
