@@ -5,10 +5,12 @@ library(data.table)
 source("R/00_system_variables.R")
 
 # read data ---
-sup <- readRDS(file.path(output_dir,"mr_sup_mass.rds"))
-use <- readRDS(file.path(output_dir,"mr_use.rds"))
-Y <- readRDS(file.path(output_dir,"Y.rds"))
-io_labels <- fread(file.path(output_dir,"io_labels.csv"))
+sup <- readRDS(file.path(input_dir,"mr_sup_mass.rds"))
+use <- readRDS(file.path(input_dir,"mr_use.rds")) 
+# Y needs to have loss columns to be consistent with the use matrix and for balancing,
+# and then later remove the loss from Y and X
+Y <- readRDS(file.path(input_dir_loss,"Y.rds"))  # With loss in Y
+io_labels <- fread(file.path(input_dir,"io_labels.csv"))
 
 #### Calorie accounting ----
 coeff <- fread("inst/nutrient_coefficients.csv")
@@ -64,7 +66,7 @@ saveRDS(Y_e, file.path(output_dir,"protein/Y.rds"))
 
 ####  Construct MRIO Table ####
 # Specify which account to use
-nutri = "protein" # "calories" # 
+nutri = "calories" # "protein" # 
 
 # Store converted variables
 sup_e = readRDS(file.path(output_dir, paste0(nutri, "/sup.rds")))
@@ -72,12 +74,12 @@ use_e = readRDS(file.path(output_dir, paste0(nutri, "/use.rds")))
 Y_e = readRDS(file.path(output_dir, paste0(nutri, "/Y.rds")))
 
 
+# Making SUP as a matrix with row shares
+# Note: Not yet sure why this becomes physical intermediate transaction matrix.
 trans_e <- mclapply(sup_e, function(x) {
-  #out <- as.matrix(x / rowSums(x))
   out <- x
   out@x <- out@x / rowSums(out)[(out@i+1)] # industry tech. assumption
   out[!is.finite(out)] <- 0 # See Issue #75
-  #return(as(out, "Matrix"))
   return(out)
 }, mc.cores = 1)
 
@@ -174,7 +176,9 @@ prep_solve <- function(year, Z, X,
   
   if(adj_A) {A[A < 0] <- 0}
   
-  if(adj_diag) {diag(A)[diag(A) >= 1] <- 1 - 1e-10}
+  print(paste("Where diag(A) >=1:", which(diag(A) >= 1)))
+  if(adj_diag) {diag(A)[diag(A) >= 1] <- 1 - 1e-7}
+  # if(adj_diag) {diag(A)[diag(A) >= 1] <- 1 - 1e-10}
   
   L <- .sparseDiagonal(nrow(A)) - A
   print(paste("Determinant of L = ", det(L)))
@@ -231,54 +235,64 @@ for(year in years){
 }
 
 
+## NOTE: The following code block is commented out because it is not needed for the current nutrient accounting, 
+##       since the losses are already accounted for in the Y_e and X_e matrices.
 
 # create the losses version of fabio ---
 
 #year <- 2019
 for(year in years){
-  
+
   print(year)
-  
+
   # remove losses from Y
   Yi <- Y[[as.character(year)]]
-  losses <- as.matrix(Yi[, grepl("losses", colnames(Yi))])
-  Yi[, grepl("losses", colnames(Yi))] <- 0
+  losses <- as.matrix(Yi[, colnames(Yi) == "losses"])
+  Yi[, colnames(Yi) == "losses"] <- 0
   Y[[as.character(year)]] <- Yi
-  
+
   # subtract losses from X
   X[,as.character(year)] <- X[,as.character(year)] - rowSums(losses)
-  
+
 }
 
-saveRDS(X, file.path(output_dir,"calories/losses/X.rds"))
-saveRDS(Y, file.path(output_dir,"calories/losses/Y.rds"))
+saveRDS(X, file.path(output_dir, nutri, "losses/X.rds"))
+saveRDS(Y, file.path(output_dir, nutri, "losses/Y.rds"))
 
 
 
 # derive L inverse -----------
 
+X = readRDS(file.path(output_dir, nutri, "losses/X.rds"))
+Y = readRDS(file.path(output_dir, nutri, "losses/Y.rds"))
+
 years_singular_losses <- years
 #year <- 2019
 for(year in years){
-  
+
   skip_to_next <- FALSE
+
+  tryCatch(
+    {
+      adjust_losses <- ifelse(year %in% years_singular_losses, TRUE, FALSE)
   
-  tryCatch({
-    
-    adjust <- ifelse(year %in% years_singular_losses, TRUE, FALSE)
-    
-    L <- prep_solve(year = year, Z = Z[[as.character(year)]],
-                    X = X[, as.character(year)], adj_diag = adjust_losses)
-    
-    L[L<0] <- 0
-    
-    saveRDS(L, paste0(output_dir,"/calories/losses/", year, "_L.rds"))
-    
-  }, error=function(e){skip_to_next <<- TRUE})
+      L <- prep_solve(year = year, Z = Z[[as.character(year)]],
+                      X = X[, as.character(year)], adj_diag = adjust_losses)
   
+      L[L<0] <- 0
+  
+      saveRDS(L, file.path(output_dir, nutri, paste0("losses/", year, "_L.rds")))
+
+    }, 
+    error=function(e){
+      skip_to_next <<- TRUE
+      message("Here's the original error message:")
+      message(conditionMessage(e))
+    }
+  )
   if(!skip_to_next){
-    cat(paste0("Sucessfully inverted matrix for ",year,".\n"))
+    cat(paste0("Sucessfully inverted matrix for ", year,".\n"))
   } else { next }
-  
+
 }
 
