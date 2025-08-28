@@ -10,9 +10,9 @@ agg <- function(x) { as.matrix(x) %*% sapply(unique(colnames(x)),"==",colnames(x
 
 # MRIO Table ---
 
-mr_sup_m <- readRDS(file.path(output_dir,"mr_sup_mass.rds"))
-mr_sup_v <- readRDS(file.path(output_dir,"mr_sup_value.rds"))
-mr_use <- readRDS(file.path(output_dir,"mr_use.rds"))
+mr_sup_m <- readRDS(file.path(input_dir,"mr_sup_mass.rds"))
+mr_sup_v <- readRDS(file.path(input_dir,"mr_sup_value.rds"))
+mr_use <- readRDS(file.path(input_dir,"mr_use.rds"))
 
 # Mass
 trans_m <- mclapply(mr_sup_m, function(x) {
@@ -22,11 +22,11 @@ trans_m <- mclapply(mr_sup_m, function(x) {
   out[!is.finite(out)] <- 0 # See Issue #75
   #return(as(out, "Matrix"))
   return(out)
-}, mc.cores = 10)
+}, mc.cores = 1)
 
 Z_m <- mcmapply(function(x, y) {
   x %*% y
-}, x = mr_use, y = trans_m, mc.cores = 10)
+}, x = mr_use, y = trans_m, mc.cores = 1)
 
 Z_m <- lapply(Z_m, round)
 
@@ -39,11 +39,11 @@ trans_v <- mclapply(mr_sup_v, function(x) {
   out[!is.finite(out)] <- 0 # See Issue #75
   #return(as(out, "Matrix"))
   return(out)
-}, mc.cores = 10)
+}, mc.cores = 1)
 
 Z_v <- mcmapply(function(x, y) {
   x %*% y
-}, x = mr_use, y = trans_v, mc.cores = 10)
+}, x = mr_use, y = trans_v, mc.cores = 1)
 
 Z_v <- lapply(Z_v, round)
 
@@ -177,7 +177,7 @@ saveRDS(X, file.path(output_dir,"X.rds"))
 
 
 
-# create the losses version of fabio ---
+# create the losses version of fabio --- # Removing loss
 
 for(year in years){
   
